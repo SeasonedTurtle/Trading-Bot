@@ -22,6 +22,18 @@ The $900 floor is a design limit, not a guarantee. Prices can jump past it overn
 The computer must stay on and awake during market hours (9:30-4:00 New York time). If it is off, nothing
 is watching the losses.
 
+## Claude's stock ideas (advice only)
+`picks.py` ranks 54 big US stocks by price trend, then Claude searches the news and suggests 0 to 3 of them,
+each with the case against it. It cannot place orders, and the bot never sees its ideas.
+
+    python picks.py --screen   # just the ranking, free (needs the Alpaca keys)
+    python picks.py            # adds Claude's ideas; needs ANTHROPIC_API_KEY in .env (console.anthropic.com)
+    python picks.py --score    # how past ideas did against SPY
+
+Each Claude call costs real money and the cost is printed. It asks at most once every 7 days. On $1000, every $1 a
+month is 1.2% a year, so set a low spend limit in the Console. Don't act on the ideas with real money
+until --score has at least 30 finished ideas that beat both SPY and the shortlist.
+
 ## Files
 config.py knobs | strategy.py what to hold | risk.py limits | backtest.py history test
-broker.py Alpaca connection | bot.py the running bot | CLAUDE.md rules Claude Code follows
+broker.py Alpaca connection | bot.py the running bot | picks.py Claude's ideas | CLAUDE.md rules Claude Code follows

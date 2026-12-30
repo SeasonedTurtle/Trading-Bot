@@ -2,5 +2,6 @@
 state.json
 state.tmp
 bot.log
+picks.jsonl
 __pycache__/
 .venv/
